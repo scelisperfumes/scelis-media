@@ -10,7 +10,7 @@ from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A=json.load(open(f'{R}/tools/fonts.json'))
 FF=''.join(f"@font-face{{font-family:J;src:url(data:font/woff2;base64,{A[k]}) format('woff2');font-weight:{w}}}" for k,w in [('jo300',300),('jo400',400),('jo500',500)])
-W,H=1080,1440; CREAM='#f4e6cf'; GOLD='#d4a95f'; MUTE='#bfae95'
+W,H=1080,1350; CREAM='#f4e6cf'; GOLD='#d4a95f'; MUTE='#bfae95'
 GRAD='background:linear-gradient(180deg,#fbe3b0 0%,#e2b46a 55%,#c08a45 100%);-webkit-background-clip:text;background-clip:text;color:transparent'
 SH='filter:drop-shadow(0 2px 12px rgba(0,0,0,.75))'
 HEAD=f'<!doctype html><meta charset=utf-8><style>{FF}*{{margin:0;box-sizing:border-box}}</style>'
@@ -21,7 +21,7 @@ def dots(i,n=5,off='rgba(255,255,255,.28)'):
 def cover(photo):
     img=b64(f'{R}/library/photos/{photo}.jpg')
     return HEAD+f'''<div style="width:{W}px;height:{H}px;position:relative;overflow:hidden;font-family:J;color:#f7ead3">
-<img src="data:image/jpeg;base64,{img}" style="position:absolute;inset:0;width:{W}px;height:{H}px">
+<img src="data:image/jpeg;base64,{img}" style="position:absolute;inset:0;width:{W}px;height:{H}px;object-fit:cover;object-position:50% 0%">
 <div style="position:absolute;top:56px;left:0;right:0;text-align:center;{SH}"><div style="font-weight:400;font-size:50px;letter-spacing:.5em;padding-left:.5em;line-height:1">SCELIS</div></div>
 <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center">{dots(0,off="rgba(255,255,255,.45)")}</div></div>'''
 def chip(ml,lab):
@@ -44,11 +44,11 @@ def story(cover_jpg):
     img=b64(cover_jpg)
     return HEAD+f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;font-family:J;color:{CREAM};background:#110c08">
 <div style="position:absolute;top:100px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:28px"><span style="width:60px;height:1px;background:{GOLD}"></span><span style="font-weight:500;font-size:26px;letter-spacing:.42em;padding-left:.42em;color:{GOLD}">NEW POST</span><span style="width:60px;height:1px;background:{GOLD}"></span></div>
-<img src="data:image/jpeg;base64,{img}" style="position:absolute;top:240px;left:0;width:1080px;height:1440px">
+<img src="data:image/jpeg;base64,{img}" style="position:absolute;top:285px;left:0;width:1080px;height:1350px">
 <div style="position:absolute;bottom:84px;left:0;right:0;text-align:center"><span style="display:inline-block;padding:22px 60px 22px calc(60px + .36em);border:1.5px solid {GOLD};border-radius:50px;font-weight:500;font-size:28px;letter-spacing:.36em">SHOP AT SCELIS.COM</span></div></div>'''
 JS='''const {chromium}=require('playwright');const [d,...ns]=process.argv.slice(2);
 (async()=>{const b=await chromium.launch();const p=await b.newPage();
-for(const n of ns){const h=n==='story'?1920:1440;await p.setViewportSize({width:1080,height:h});await p.goto('file://'+d+'/'+n+'.html');await p.waitForTimeout(250);await p.screenshot({path:d+'/'+n+'.jpg',type:'jpeg',quality:92});}
+for(const n of ns){const h=n==='story'?1920:1350;await p.setViewportSize({width:1080,height:h});await p.goto('file://'+d+'/'+n+'.html');await p.waitForTimeout(250);await p.screenshot({path:d+'/'+n+'.jpg',type:'jpeg',quality:92});}
 await b.close();})();'''
 def render(d,names):
     js=f'{R}/tools/_render.js'; open(js,'w').write(JS)
@@ -73,8 +73,8 @@ def build(slug):
     names=['s1']+[f's{i+1}' for i in range(1,len(it['slides'])+1)]
     render(d,names)
     open(f'{d}/story.html','w').write(story(f'{d}/s1.jpg')); render(d,['story'])
-    ims=[Image.open(f'{d}/{n}.jpg').resize((405,540)) for n in names]
-    c=Image.new('RGB',(405*len(ims),540)); [c.paste(im,(k*405,0)) for k,im in enumerate(ims)]; c.save(f'{d}/sheet.jpg',quality=85)
+    ims=[Image.open(f'{d}/{n}.jpg').resize((432,540)) for n in names]
+    c=Image.new('RGB',(432*len(ims),540)); [c.paste(im,(k*432,0)) for k,im in enumerate(ims)]; c.save(f'{d}/sheet.jpg',quality=85)
     json.dump({'photo':photo,'slides':names},open(f'{d}/meta.json','w'))
     print(json.dumps({'slug':slug,'photo':photo,'dir':d,'slides':names}))
 if __name__=='__main__':
