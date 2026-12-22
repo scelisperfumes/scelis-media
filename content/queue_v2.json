@@ -1,0 +1,198 @@
+[
+ {
+  "slug": "v2-guess-notes-01",
+  "format": "guess",
+  "num": "No. 01",
+  "tiktok_hook": "Guess the notes\nin this bottle 👀",
+  "tiktok_text": "Can you guess all 5 notes? Answer on the last slide 👀 Hand-made extrait de parfum from Los Angeles · scelis.com #perfumetok #fragrance #guessthescent #nichefragrance #losangeles",
+  "caption": "Guess the notes 👀\n\nThis bottle hides five notes — and every single one is in the photo. Swipe for the clues, write your guesses in the comments, then check the answer on the last slide.\n\nNo peeking 🤫\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #guessthescent #perfume #fragrance #fragrancenotes #nichefragrance #handmadeperfume #losangeles #perfumelover #scentoftheday",
+  "slides": [
+   {
+    "type": "cover",
+    "photo": "7d90d4c2",
+    "tag": "GUESS THE NOTES"
+   },
+   {
+    "type": "cream",
+    "eyebrow": "FIVE CLUES",
+    "t1": "Can you",
+    "t2": "guess them?",
+    "body": "01 — golden, poured slow over ice<br>02 — dark, bittersweet, melts on the tongue<br>03 — salted, sticky, a little burnt<br>04 — a pale orchid pod from Madagascar<br>05 — roasted, the smell of every morning",
+    "fs": 92
+   },
+   {
+    "type": "dark",
+    "eyebrow": "THE ANSWER",
+    "t1": "Whisky · Cocoa",
+    "t2": "Caramel · Vanilla",
+    "body": "…and coffee bean. How many did you get?<br>Tell us below 👇",
+    "extra": "button",
+    "fs": 80
+   }
+  ]
+ },
+ {
+  "slug": "v2-this-or-that-01",
+  "format": "thisorthat",
+  "num": "No. 02",
+  "tiktok_hook": "Be honest:\nwhich one are you?",
+  "tiktok_text": "Day or night — which one would you wear? Comment A or B 👇 Hand-made extrait de parfum · scelis.com #perfumetok #fragrance #thisorthat #nichefragrance #losangeles",
+  "caption": "This or that? 🌙☀️\n\nA — deep, dark and velvety: rose, cherry, cognac.\nB — bright and airy: lavender, grapefruit, iris.\n\nComment A or B 👇\n👉 scelis.com",
+  "hashtags": "#scelis #thisorthat #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday",
+  "slides": [
+   {
+    "type": "split",
+    "photos": [
+     "2bbdc947",
+     "526e23a7"
+    ],
+    "labels": [
+     "A",
+     "B"
+    ],
+    "title": "Night or day?"
+   },
+   {
+    "type": "photo",
+    "photo": "2bbdc947",
+    "label": "A · NIGHT",
+    "sub": "Rose, cherry,<br>a splash of cognac.",
+    "ty": 60
+   },
+   {
+    "type": "photo",
+    "photo": "526e23a7",
+    "label": "B · DAY",
+    "sub": "Lavender, grapefruit,<br>cool iris.",
+    "ty": 60
+   },
+   {
+    "type": "cream",
+    "eyebrow": "YOUR TURN",
+    "t1": "A or B?",
+    "t2": "Tell us below",
+    "body": "We'll reply with the scent that matches your pick.",
+    "extra": "abc",
+    "fs": 100
+   }
+  ]
+ },
+ {
+  "slug": "v2-smells-like-01",
+  "format": "moodboard",
+  "num": "No. 03",
+  "tiktok_hook": "POV: you smell like\nDecember in LA",
+  "tiktok_text": "This is what December in LA smells like ✨ Amber, rose, plum and saffron. Hand-made extrait de parfum · scelis.com #perfumetok #fragrance #winterscent #nichefragrance #losangeles",
+  "caption": "Smells like December in LA ✨\n\nAmber glowing like a fireplace, a dark velvet rose, ripe plum and a thread of saffron. Warm, close, unforgettable.\n\nSave this for your winter scent list 🤍\n👉 scelis.com",
+  "hashtags": "#scelis #smellslike #winterscent #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #moodboard",
+  "slides": [
+   {
+    "type": "cover",
+    "photo": "66722893",
+    "tag": "SMELLS LIKE…"
+   },
+   {
+    "type": "grid",
+    "photos": [
+     "66722893",
+     "13c651df",
+     "2bbdc947",
+     "93734242"
+    ],
+    "crops": [
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    "title": "December in LA"
+   },
+   {
+    "type": "cream",
+    "eyebrow": "SMELLS LIKE",
+    "t1": "Fireplace amber,",
+    "t2": "velvet rose",
+    "body": "Ripe plum, a thread of saffron and a soft vanilla glow that stays all evening.",
+    "fs": 88
+   },
+   {
+    "type": "dark",
+    "eyebrow": "MAKE IT YOURS",
+    "t1": "Your winter",
+    "t2": "signature",
+    "body": "Hand-made in Los Angeles · free shipping over $50",
+    "extra": "sizes",
+    "fs": 90
+   }
+  ]
+ },
+ {
+  "slug": "v2-which-are-you-01",
+  "format": "quiz",
+  "num": "No. 04",
+  "tiktok_hook": "Which scent are you?\nPick 1, 2, 3 or 4",
+  "tiktok_text": "Which one are you? 1, 2, 3 or 4 — tell us in the comments 👇 Hand-made extrait de parfum · scelis.com #perfumetok #fragrance #whichoneareyou #nichefragrance #losangeles",
+  "caption": "Which scent are you? 🤍\n\n01 The Free Spirit · 02 The Romantic · 03 The Bold · 04 The Sweet Tooth\n\nComment your number and tag a friend who's the opposite 👇\n👉 scelis.com · DM us “SCENT”",
+  "hashtags": "#scelis #whichoneareyou #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #perfumepersonality #scentoftheday",
+  "slides": [
+   {
+    "type": "cream",
+    "eyebrow": "A LITTLE TEST",
+    "big": "?",
+    "t1": "Which scent",
+    "t2": "are you?",
+    "body": "Swipe, pick your number, tell us in the comments.",
+    "fs": 96
+   },
+   {
+    "type": "photo",
+    "photo": "526e23a7",
+    "label": "01 · THE FREE SPIRIT",
+    "sub": "Lavender, citrus,<br>open windows.",
+    "ty": 60
+   },
+   {
+    "type": "photo",
+    "photo": "96ade799",
+    "label": "02 · THE ROMANTIC",
+    "sub": "Peony, plum,<br>soft violet.",
+    "ty": 60
+   },
+   {
+    "type": "photo",
+    "photo": "c77659d3",
+    "label": "03 · THE BOLD",
+    "sub": "Oud, amber,<br>no apologies.",
+    "ty": 60
+   },
+   {
+    "type": "photo",
+    "photo": "ff062d37",
+    "label": "04 · THE SWEET TOOTH",
+    "sub": "Raspberry, vanilla,<br>a little cream.",
+    "ty": 60
+   }
+  ]
+ }
+]
