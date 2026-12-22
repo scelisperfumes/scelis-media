@@ -37,9 +37,9 @@
   "format": "thisorthat",
   "num": "No. 02",
   "tiktok_hook": "Be honest:\nwhich one are you?",
-  "tiktok_text": "Day or night — which one would you wear? Comment A or B 👇 Hand-made extrait de parfum · scelis.com #perfumetok #fragrance #thisorthat #nichefragrance #losangeles",
-  "caption": "This or that? 🌙☀️\n\nA — deep, dark and velvety. Rose petals, black cherry and a splash of cognac. The scent of a late dinner that turns into a long night.\n\nB — bright and airy. Lavender, pink grapefruit and cool iris. Open windows, clean linen, a Sunday morning in LA.\n\nComment A or B 👇 We'll reply with the scent that matches your pick.\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
-  "hashtags": "#scelis #thisorthat #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #perfumecommunity #fragrancecommunity #giftideas",
+  "tiktok_text": "Day or night — which one would you wear? Comment A or B 👇 Hand-made extrait de parfum · scelis.com #perfumetok #fragrancetok #thisorthat #nichefragrance #perfume #losangeles",
+  "caption": "This or that? 🌙☀️\n\nA — deep, dark and velvety. Rose petals, ripe cherry, a glass of cognac, vanilla pods and tonka. The scent of a late dinner that turns into a long night.\n\nB — bright and airy. Lavender, pink grapefruit, lemon and cool iris over a warm drop of amber. Open windows, clean linen, a Sunday morning in LA.\n\nComment A or B 👇 We'll reply with the scent that matches your pick.\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #thisorthat #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #perfumecommunity #giftideas",
   "slides": [
    {
     "type": "split",
@@ -57,14 +57,15 @@
     "type": "photo",
     "photo": "2bbdc947",
     "label": "A · NIGHT",
-    "sub": "Rose, cherry,<br>a splash of cognac.",
-    "ty": 60
+    "sub": "Rose, cherry,<br>cognac.",
+    "ty": 60,
+    "side": "right"
    },
    {
     "type": "photo",
     "photo": "526e23a7",
     "label": "B · DAY",
-    "sub": "Lavender, grapefruit,<br>cool iris.",
+    "sub": "Lavender,<br>grapefruit, iris.",
     "ty": 60
    },
    {
