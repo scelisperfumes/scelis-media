@@ -186,8 +186,8 @@
   "format": "quiz",
   "num": "No. 04",
   "tiktok_hook": "Which scent are you?\nPick 1, 2, 3 or 4",
-  "tiktok_text": "Which one are you? 1, 2, 3 or 4 — tell us in the comments 👇 Hand-made extrait de parfum · scelis.com #perfumetok #fragrance #whichoneareyou #nichefragrance #losangeles",
-  "caption": "Which scent are you? 🤍\n\n01 · The Free Spirit — lavender, citrus, open windows\n02 · The Romantic — peony, plum, soft violet\n03 · The Bold — oud, amber, no apologies\n04 · The Sweet Tooth — raspberry, vanilla, a little cream\n\nComment your number and tag the friend who's your total opposite 👇\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "tiktok_text": "Which one are you? 1, 2, 3 or 4 — tell us in the comments 👇 Hand-made extrait de parfum from Los Angeles · scelis.com #perfumetok #fragrancetok #whichoneareyou #nichefragrance #perfumepersonality #losangeles",
+  "caption": "Which scent are you? 🤍\n\n01 · The Free Spirit — lime, mint, white jasmine\n02 · The Romantic — peony, plum, soft violet\n03 · The Bold — oud, amber, no apologies\n04 · The Sweet Tooth — raspberry, vanilla, a little cream\n\nComment your number and tag the friend who's your total opposite 👇\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
   "hashtags": "#scelis #whichoneareyou #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #perfumepersonality #scentoftheday #extraitdeparfum #laperfume #perfumecommunity #fragrancecommunity #giftideas",
   "slides": [
    {
@@ -201,9 +201,9 @@
    },
    {
     "type": "photo",
-    "photo": "526e23a7",
+    "photo": "884b3d71",
     "label": "01 · THE FREE SPIRIT",
-    "sub": "Lavender, citrus,<br>open windows.",
+    "sub": "Lime, mint,<br>white jasmine.",
     "ty": 60
    },
    {
@@ -211,7 +211,8 @@
     "photo": "96ade799",
     "label": "02 · THE ROMANTIC",
     "sub": "Peony, plum,<br>soft violet.",
-    "ty": 60
+    "ty": 60,
+    "side": "right"
    },
    {
     "type": "photo",
