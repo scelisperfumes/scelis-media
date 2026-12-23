@@ -1,5 +1,38 @@
 [
  {
+  "slug": "v2-the-bottle-01",
+  "format": "product",
+  "num": "No. 05",
+  "tiktok_hook": "The bottle is half\nthe experience ✨",
+  "tiktok_text": "Heavy glass, a sculpted crystal base and a gold atomizer for a fine, even mist. Now in 30 ml and 50 ml · scelis.com #perfumetok #fragrancetok #perfumebottle #luxuryperfume #losangeles #scelis",
+  "caption": "The bottle is half the experience ✨\n\nWe designed the SCELIS bottle to feel as good in your hand as the scent feels on your skin: thick, crystal-clear glass, a sculpted base that catches the light like a mountain ridge, and a polished gold atomizer that gives a fine, even mist with every spray.\n\nNow in two sizes: 30 ml — your everyday favorite, and 50 ml — your signature. Every bottle is filled with extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world.\n\nWhich one would sit on your shelf — 30 or 50? 👇\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #perfumebottle #luxuryperfume #extraitdeparfum #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #laperfume #perfumecollection #perfumelover #fragrancecommunity #giftideas #scentoftheday",
+  "slides": [
+   {
+    "type": "cover",
+    "photo": "bottles3050",
+    "tag": "THE BOTTLE"
+   },
+   {
+    "type": "cream",
+    "eyebrow": "DESIGNED TO BE KEPT",
+    "t1": "Made to feel",
+    "t2": "as good as it smells",
+    "body": "Thick crystal-clear glass<br>A sculpted base that catches the light<br>A polished gold atomizer for a fine, even mist",
+    "fs": 84
+   },
+   {
+    "type": "dark",
+    "eyebrow": "NOW IN TWO SIZES",
+    "t1": "30 ml",
+    "t2": "& 50 ml",
+    "body": "Everyday favorite or your signature — hand-poured in Los Angeles.<br>Free shipping over $50 · scelis.com",
+    "extra": "button",
+    "fs": 110
+   }
+  ]
+ },
+ {
   "slug": "v2-guess-notes-01",
   "format": "guess",
   "num": "No. 01",
