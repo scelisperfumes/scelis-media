@@ -297,7 +297,8 @@
     "photo": "d9aeae7a",
     "label": "B · FRESH",
     "sub": "Eucalyptus,<br>bergamot, lavender.",
-    "ty": 60
+    "ty": 44,
+    "side": "right"
    },
    {
     "type": "cream",

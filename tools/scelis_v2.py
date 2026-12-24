@@ -84,15 +84,18 @@ def photo_slide(s,W,H,i,n):
 def split_slide(s,W,H,i,n):
     a,b=s['photos']; ca,cb=(s.get('crops') or [None,None])
     la,lb=s.get('labels',['A','B'])
-    strip=170 if H<1500 else 300
-    hh=H-strip
+    tall=H>1500
+    strip=170 if not tall else 400
+    hh=H-strip if not tall else 1100
+    dc=[.2,0,.8,.88] if tall else [.15,0,.85,.93]
+    foot=f'<div style="position:absolute;top:{strip+hh}px;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;color:{GOLD};font-weight:500;font-size:30px;letter-spacing:.34em;padding-left:.34em">COMMENT {la} OR {lb}</div>' if tall else ''
     inner=f'''<div style="position:absolute;inset:0;background:{CREAM_BG}"></div>
 <div style="position:absolute;top:0;left:0;right:0;height:{strip}px;display:flex;align-items:center;justify-content:center;color:{INK};font-weight:400;font-size:{60 if H<1500 else 76}px">{s.get('title','')}</div>
-<div style="position:absolute;top:{strip}px;left:0;width:{W//2-3}px;height:{hh}px;{bg(a,ca or [.15,0,.85,.93],W//2-3,hh)}"></div>
-<div style="position:absolute;top:{strip}px;right:0;width:{W//2-3}px;height:{hh}px;{bg(b,cb or [.15,0,.85,.93],W//2-3,hh)}"></div>
+<div style="position:absolute;top:{strip}px;left:0;width:{W//2-3}px;height:{hh}px;{bg(a,ca or dc,W//2-3,hh)}"></div>
+<div style="position:absolute;top:{strip}px;right:0;width:{W//2-3}px;height:{hh}px;{bg(b,cb or dc,W//2-3,hh)}"></div>
 <div style="position:absolute;top:{strip+36}px;left:36px;width:78px;height:78px;border-radius:50%;background:{CREAM_BG};color:{INK};font-weight:500;font-size:40px;display:flex;align-items:center;justify-content:center">{la}</div>
-<div style="position:absolute;top:{strip+36}px;left:{W//2+33}px;width:78px;height:78px;border-radius:50%;background:{CREAM_BG};color:{INK};font-weight:500;font-size:40px;display:flex;align-items:center;justify-content:center">{lb}</div>'''
-    return frame(W,H,inner,i,n,True)
+<div style="position:absolute;top:{strip+36}px;left:{W//2+33}px;width:78px;height:78px;border-radius:50%;background:{CREAM_BG};color:{INK};font-weight:500;font-size:40px;display:flex;align-items:center;justify-content:center">{lb}</div>{foot}'''
+    return frame(W,H,inner,i,n,not tall)
 def grid_slide(s,W,H,i,n):
     g=8; strip=170 if H<1500 else 300
     cw,ch=(W-g)//2,(H-strip-g)//2
