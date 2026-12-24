@@ -56,7 +56,7 @@ def text_slide(s,W,H,i,n,dark):
     big=f'<div style="font-weight:300;font-size:170px;line-height:1;color:{gold};opacity:.9;margin-bottom:24px">{s["big"]}</div>' if s.get('big') else ''
     top=H*0.1
     inner=f'''<div style="position:absolute;inset:0;background:{bgc}"></div>
-<div style="position:absolute;top:{64 if H<1500 else 110}px;left:70px;right:70px;display:flex;justify-content:space-between;font-weight:500;font-size:20px;letter-spacing:.38em;color:{ink}"><span>SCELIS</span><span style="color:{gold}">{s.get("num","")}</span></div>
+<div style="position:absolute;top:{64 if H<1500 else 110}px;left:70px;right:70px;display:flex;justify-content:space-between;font-weight:500;font-size:20px;letter-spacing:.38em;color:{ink}"><span>SCELIS</span><span style="color:{gold}">scelis.com</span></div>
 <div style="position:absolute;top:{(110 if H<1500 else 160)}px;left:70px;right:70px;height:1px;background:{gold};opacity:.45"></div>
 <div style="position:absolute;top:0;bottom:0;left:100px;right:100px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
 {big}<div style="font-weight:500;font-size:21px;letter-spacing:.42em;padding-left:.42em;color:{gold}">{s.get("eyebrow","")}</div>
@@ -72,7 +72,6 @@ def cover_slide(s,W,H,i,n,item,tiktok=False):
         return frame(W,H,inner,i,n,True,False)
     inner=f'''<div style="position:absolute;inset:0;{bg(s['photo'],[0,0,1,.9375],W,H)}"></div>
 <div style="position:absolute;top:56px;left:0;right:0;text-align:center;{SH};color:#f7ead3;font-weight:400;font-size:48px;letter-spacing:.5em;padding-left:.5em">SCELIS</div>
-<div style="position:absolute;top:66px;left:52px;{SH};color:#f7ead3;font-weight:500;font-size:20px;letter-spacing:.3em">{num}</div>
 <div style="position:absolute;top:66px;right:52px;{SH};color:#f7ead3;font-weight:500;font-size:20px;letter-spacing:.3em">{tag}</div>'''
     return frame(W,H,inner,i,n,True)
 def photo_slide(s,W,H,i,n):
