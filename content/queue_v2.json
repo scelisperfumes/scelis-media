@@ -386,7 +386,7 @@
   "num": "No. 08",
   "tiktok_hook": "Which winter night\nare you? 1, 2, 3 or 4",
   "tiktok_text": "Which winter night are you — 1, 2, 3 or 4? Tell us in the comments 👇 Hand-made extrait de parfum from Los Angeles · scelis.com #perfumetok #fragrancetok #winterscent #whichoneareyou #nichefragrance #losangeles",
-  "caption": "Which winter night are you? ❄️\n\n01 · The Night Owl — a whisky on ice, dark chocolate, salted caramel melting slowly, coffee beans and a vanilla flower. The last one awake, and proud of it.\n\n02 · The City Walker — wet cobblestones and lamplight, salted caramel, cardamom pods, dry tobacco leaf and vanilla. Collar up, the long way home.\n\n03 · The Wanderer — a mountain cabin at sunset: mandarin, juniper berries, purple iris, silver sage and worn leather. Snow on the boots, smoke in the air.\n\n04 · The Dreamer — violets heavy with dew, fresh ginger, green cardamom and a soft vanilla flower. Fairy lights and a book you never want to end.\n\nComment your number 👇 and tag the friend who'd pick the exact opposite.\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "caption": "Which winter night are you? ❄️\n\n01 · The Night Owl — a whisky on ice, dark chocolate, salted caramel melting slowly, coffee beans and a vanilla flower. The last one awake, and proud of it.\n\n02 · The Urbanite — wet cobblestones and lamplight, salted caramel, cardamom pods, dry tobacco leaf and vanilla. Collar up, the long way home.\n\n03 · The Wanderer — a mountain cabin at sunset: mandarin, juniper berries, purple iris, silver sage and worn leather. Snow on the boots, smoke in the air.\n\n04 · The Dreamer — violets heavy with dew, fresh ginger, green cardamom and a soft vanilla flower. Fairy lights and a book you never want to end.\n\nComment your number 👇 and tag the friend who'd pick the exact opposite.\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
   "hashtags": "#scelis #whichoneareyou #winterscent #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #perfumepersonality #extraitdeparfum #laperfume #cozyseason #fragrancecommunity",
   "slides": [
    {
@@ -408,7 +408,7 @@
    {
     "type": "photo",
     "photo": "4213da2c",
-    "label": "02 · THE CITY WALKER",
+    "label": "02 · THE URBANITE",
     "sub": "Caramel, tobacco,<br>vanilla.",
     "ty": 60,
     "side": "right"
@@ -418,7 +418,8 @@
     "photo": "75cb32ce",
     "label": "03 · THE WANDERER",
     "sub": "Mandarin, juniper,<br>iris, sage.",
-    "ty": 60
+    "ty": 60,
+    "side": "right"
    },
    {
     "type": "photo",
