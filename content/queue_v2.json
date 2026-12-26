@@ -510,5 +510,158 @@
     "fs": 100
    }
   ]
+ },
+ {
+  "slug": "v2-smells-like-03",
+  "format": "moodboard",
+  "num": "No. 11",
+  "tiktok_hook": "POV: you smell like\nChristmas night",
+  "tiktok_text": "Whisky on ice, red apple, plum, vanilla and glowing amber — this is what Christmas night smells like. Which one would you wear? 👇 #perfumetok #fragrancetok #christmas #nichefragrance #perfume #losangeles",
+  "caption": "What does Christmas night smell like? 🎄\n\nThe presents are open, the house goes quiet, and the fire is the only light left. A glass of whisky on ice sweats on the table. Somebody cut a red apple and a ripe plum and never finished them. There's an old oak barrel in the corner, a curl of incense smoke, a bowl of saffron threads and golden resin. Orange peel, a dark red rose, a little violet. Vanilla pods and a creamy vanilla flower, coffee beans, almonds, a scatter of blackcurrants. Warm, a little boozy, sweet the way a late evening is sweet.\n\nSwipe through the moodboard and tell us 👇 Which square would you bottle first — 1, 2, 3 or 4? We'll reply with the scent that matches.\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #christmasnight #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #winterfragrance #cozyfragrance",
+  "slides": [
+   {
+    "type": "cover",
+    "photo": "f0e7d64c",
+    "tag": "SMELLS LIKE…"
+   },
+   {
+    "type": "grid",
+    "photos": [
+     "f0e7d64c",
+     "2798fa72",
+     "7ff3c0ac",
+     "0ba4e1f7"
+    ],
+    "crops": [
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    "title": "Christmas night"
+   },
+   {
+    "type": "cream",
+    "eyebrow": "SMELLS LIKE",
+    "t1": "Whisky,",
+    "t2": "red apple",
+    "body": "Plum, saffron, vanilla and glowing amber by the last of the fire.",
+    "fs": 88
+   },
+   {
+    "type": "dark",
+    "eyebrow": "MAKE IT YOURS",
+    "t1": "Your fireside",
+    "t2": "signature",
+    "body": "Hand-made in Los Angeles · free shipping over $50",
+    "extra": "sizes",
+    "fs": 90
+   }
+  ]
+ },
+ {
+  "slug": "v2-which-are-you-02",
+  "format": "quiz",
+  "num": "No. 12",
+  "tiktok_hook": "Which scent are you?\n1, 2, 3 or 4",
+  "tiktok_text": "Peach, pear, iris or violet — pick your number and tell us in the comments 👇 #perfumetok #fragrancetok #whichoneareyou #nichefragrance #perfume #losangeles",
+  "caption": "Which scent are you? Be honest 👀\n\n01 — The Romantic. Ripe peach cut open, tangerine segments, a violet still wet with dew, saffron threads and sugar cubes on a velvet throw. Soft, golden, impossible to ignore.\n\n02 — The Mystic. Juicy pear and mandarin, white orange blossom, fresh ginger and pale resin beside an hourglass and a lantern. Calm on the outside, a secret on the inside.\n\n03 — The Socialite. Golden pineapple, purple hyacinth and iris, jasmine, pink pepper berries, vanilla and amber. First to arrive, last to leave.\n\n04 — The Poet. Bright lemon, a handful of violets, a deep red rose, lavender, cinnamon sticks and tonka beans. Thinks in metaphors, smells like a love letter.\n\nComment your number 👇 We'll reply with the scent that matches.\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #whichoneareyou #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #perfumequiz #fragrancepersonality",
+  "slides": [
+   {
+    "type": "cream",
+    "eyebrow": "A LITTLE TEST",
+    "big": "?",
+    "t1": "Which scent",
+    "t2": "are you?",
+    "body": "Swipe, pick your number, tell us in the comments.",
+    "fs": 92
+   },
+   {
+    "type": "photo",
+    "photo": "09dab0ff",
+    "label": "01 · THE ROMANTIC",
+    "sub": "Peach, violet,<br>saffron.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "6b9eb447",
+    "label": "02 · THE MYSTIC",
+    "sub": "Pear, orange blossom,<br>ginger.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "297fce7c",
+    "label": "03 · THE SOCIALITE",
+    "sub": "Pineapple, iris,<br>vanilla.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "307f1ed5",
+    "label": "04 · THE POET",
+    "sub": "Lemon, violet,<br>rose.",
+    "ty": 60
+   }
+  ]
+ },
+ {
+  "slug": "v2-guess-tropic-01",
+  "format": "guess",
+  "num": "No. 13",
+  "tiktok_hook": "Guess the 5 notes 🌺\nAnswer on the last slide",
+  "tiktok_text": "Five clues, one bottle. How many notes can you guess? Answer on the last slide 👇 #perfumetok #fragrancetok #guessthenotes #nichefragrance #perfume #losangeles",
+  "caption": "Five clues. One bottle. How many can you get? 🌺\n\nWe hid five notes in this one. A cut fruit with a speckled golden heart. Something sunny, cubed into little squares. A water flower in electric blue. A cracked shell full of dark beans. And a curl of black pods that smells like dessert.\n\nSwipe for the clues, write your guesses in the comments, then check the answer on the last slide. No cheating 👀 Tell us your score out of 5 👇\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #guessthenotes #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #tropicalfragrance #perfumegame",
+  "slides": [
+   {
+    "type": "cover",
+    "photo": "532edbd2",
+    "tag": "GUESS THE NOTES"
+   },
+   {
+    "type": "cream",
+    "eyebrow": "FIVE CLUES",
+    "t1": "Can you",
+    "t2": "guess them?",
+    "body": "01 — cut open, a speckled golden heart<br>02 — sunny, cubed into little squares<br>03 — a water flower in electric blue<br>04 — a cracked shell of dark beans<br>05 — curled black pods, sweet like dessert",
+    "fs": 92
+   },
+   {
+    "type": "dark",
+    "eyebrow": "THE ANSWER",
+    "t1": "Passion fruit",
+    "t2": "Mango · Lotus",
+    "body": "…cocoa beans and vanilla. How many did you get?<br>Tell us below 👇",
+    "extra": "button",
+    "fs": 76
+   }
+  ]
  }
 ]
