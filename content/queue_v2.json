@@ -663,5 +663,173 @@
     "fs": 76
    }
   ]
+ },
+ {
+  "slug": "v2-this-or-that-04",
+  "format": "thisorthat",
+  "num": "No. 14",
+  "tiktok_hook": "Petals or smoke?\nPick one, no switching",
+  "tiktok_text": "Pink petals and ripe peach, or saffron, smoke and old wood? Comment A or B 👇 Hand-made extrait de parfum · scelis.com #perfumetok #fragrancetok #thisorthat #nichefragrance #perfume #losangeles",
+  "caption": "Petals or smoke? Pick one — no switching later 👀\n\nA — soft and blushing. A dew-covered rose, a peony the size of your palm, lily of the valley bells and a ripe peach sliced open. Raspberries, blackberries, a squeeze of lemon and honey-gold resin melting on warm stone. A silk dress, an open window, a garden after rain.\n\nB — dark and magnetic. Threads of saffron in a brass bowl, cracked pistachios, juniper berries, twisted driftwood and dark resinous wood, glowing amber and a ribbon of smoke curling up into the night. Candlelight, a leather jacket, a conversation that goes until 3 am.\n\nComment A or B 👇 We'll reply with the scent that matches your pick.\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #thisorthat #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #perfumecommunity #petalsorsmoke",
+  "slides": [
+   {
+    "type": "split",
+    "photos": [
+     "066f90f9",
+     "c229199d"
+    ],
+    "labels": [
+     "A",
+     "B"
+    ],
+    "title": "Petals or smoke?"
+   },
+   {
+    "type": "photo",
+    "photo": "066f90f9",
+    "label": "A · PETALS",
+    "sub": "Rose, peony,<br>ripe peach.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "c229199d",
+    "label": "B · SMOKE",
+    "sub": "Saffron, juniper,<br>dark woods.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "cream",
+    "eyebrow": "YOUR TURN",
+    "t1": "A or B?",
+    "t2": "Tell us below",
+    "body": "We'll reply with the scent that matches your pick.",
+    "extra": "abc",
+    "fs": 100
+   }
+  ]
+ },
+ {
+  "slug": "v2-smells-like-04",
+  "format": "moodboard",
+  "num": "No. 15",
+  "tiktok_hook": "POV: you smell like\nan old spice market",
+  "tiktok_text": "Saffron, incense smoke, rose, iris and glowing amber — this is what an old spice market at dusk smells like. Which square would you wear? 👇 #perfumetok #fragrancetok #moodboard #nichefragrance #perfume #losangeles",
+  "caption": "What does an old spice market at dusk smell like? 🏮\n\nLanterns flicker on, the sand is still warm, and the air is thick with incense curling out of brass burners. A bowl of red saffron, star anise and coriander seeds. Lemons cut in half, a lime split open, a sprig of mint. A dark red rose and wet purple iris beside a heap of pink pepper. Jasmine and vanilla flowers, cracked wood, and golden amber glowing like the last of the sun.\n\nSwipe through the moodboard and tell us 👇 Which square would you bottle first — 1, 2, 3 or 4? We'll reply with the scent that matches.\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #smellslike #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #ambergris #spicyfragrance",
+  "slides": [
+   {
+    "type": "cover",
+    "photo": "d0e7cd7d",
+    "tag": "SMELLS LIKE…"
+   },
+   {
+    "type": "grid",
+    "photos": [
+     "d0e7cd7d",
+     "cd0b8915",
+     "25d03a72",
+     "b808b3e8"
+    ],
+    "crops": [
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    "title": "Spice market at dusk"
+   },
+   {
+    "type": "cream",
+    "eyebrow": "SMELLS LIKE",
+    "t1": "Saffron,",
+    "t2": "incense smoke",
+    "body": "Rose, iris, pink pepper and glowing amber as the lanterns come on.",
+    "fs": 88
+   },
+   {
+    "type": "dark",
+    "eyebrow": "MAKE IT YOURS",
+    "t1": "Your golden-hour",
+    "t2": "signature",
+    "body": "Hand-made in Los Angeles · free shipping over $50",
+    "extra": "sizes",
+    "fs": 90
+   }
+  ]
+ },
+ {
+  "slug": "v2-which-are-you-03",
+  "format": "quiz",
+  "num": "No. 16",
+  "tiktok_hook": "Which scent are you?\n1, 2, 3 or 4",
+  "tiktok_text": "Lavender, mountain air, tobacco leaf or whisky — pick your number and tell us in the comments 👇 #perfumetok #fragrancetok #whichoneareyou #nichefragrance #perfume #losangeles",
+  "caption": "Which scent are you? No overthinking 👀\n\n01 — The Dreamer. Lavender, purple iris, almonds, vanilla pods and a vanilla flower on soft brown leather. Daydreams in the afternoon, writes it all down at night.\n\n02 — The Explorer. Mountain light, sliced orange, juniper berries, sage, iris and a gourd of mate on weathered leather. Always one trail further.\n\n03 — The Charmer. Golden tobacco leaves, lemon and tangerine, pink pepper, cotton and vanilla. Knows everyone's name by the end of the night.\n\n04 — The Night Owl. Whisky on ice, a cut lime, blackcurrants, almonds, vanilla and glowing amber. Best ideas after midnight.\n\nComment your number 👇 We'll reply with the scent that matches.\n\nEvery SCELIS fragrance is an extrait de parfum, hand-poured in Los Angeles from the finest concentrates sourced around the world. 10, 30 or 50 ml — so you can find your signature without the full-bottle price.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #whichoneareyou #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #perfumequiz #fragrancepersonality",
+  "slides": [
+   {
+    "type": "cream",
+    "eyebrow": "A LITTLE TEST",
+    "big": "?",
+    "t1": "Which scent",
+    "t2": "are you?",
+    "body": "Swipe, pick your number, tell us in the comments.",
+    "fs": 92
+   },
+   {
+    "type": "photo",
+    "photo": "ea5eb4fc",
+    "label": "01 · THE DREAMER",
+    "sub": "Lavender, iris,<br>vanilla.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "ae1d8395",
+    "label": "02 · THE EXPLORER",
+    "sub": "Orange, juniper,<br>sage.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "425fd98c",
+    "label": "03 · THE CHARMER",
+    "sub": "Tobacco, tangerine,<br>vanilla.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "87ab3a30",
+    "label": "04 · THE NIGHT OWL",
+    "sub": "Whisky, lime,<br>amber.",
+    "ty": 60
+   }
+  ]
  }
 ]
