@@ -68,7 +68,7 @@ def cover_slide(s,W,H,i,n,item,tiktok=False):
     if tiktok:
         hook=item.get('tiktok_hook','').replace('\n','<br>')
         inner=f'''<div style="position:absolute;inset:0;{bg(s['photo'],None,W,H)}"></div>
-<div style="position:absolute;top:58px;left:40px;right:40px;text-align:center;{SH};color:#fff;font-weight:500;font-size:54px;line-height:1.12">{hook}</div>'''
+<div style="position:absolute;top:{s.get('hook_top',58)}px;left:40px;right:40px;text-align:center;{SH};color:#fff;font-weight:500;font-size:{s.get('hook_fs',54)}px;line-height:1.12">{hook}</div>'''
         return frame(W,H,inner,i,n,True,False)
     inner=f'''<div style="position:absolute;inset:0;{bg(s['photo'],[0,0,1,.9375],W,H)}"></div>
 <div style="position:absolute;top:56px;left:0;right:0;text-align:center;{SH};color:#f7ead3;font-weight:400;font-size:48px;letter-spacing:.5em;padding-left:.5em">SCELIS</div>
