@@ -42,15 +42,50 @@ def bg(photo,crop,W,H):
     ox=min(0,max(W-pw,W/2-cx)); oy=min(0,max(H-ph,H/2-cy))
     if not crop or crop==[0,0,1,1]: oy=min(0,max(H-ph,H/2-.44*ph))  # full photo: centre the bottle zone (cap ~.06 to base ~.82) so cap and base both stay in
     return f"background:url(data:image/jpeg;base64,{b64(photo)}) {ox:.0f}px {oy:.0f}px/{pw:.0f}px {ph:.0f}px no-repeat"
+def extend(photo,W,H):
+    """Whole 3:4 photo at full width; the missing height is painted in from the photo itself:
+    top = the background's top edge stretched upward (never the cap), bottom = the tabletop mirrored like a
+    reflection. Softened only lightly toward the far edge, seams feathered. No bars, no crop, bottle untouched."""
+    from PIL import ImageFilter
+    key=(photo,W,H)
+    if key in _c: return _c[key]
+    im=Image.open(f'{R}/library/photos/{photo}.jpg').convert('RGB').resize((W,round(W*4/3)),Image.LANCZOS)
+    ph=im.height; top=(H-ph)//2; bot=H-ph-top
+    can=Image.new('RGB',(W,H)); can.paste(im,(0,top))
+    def soften(b,seam_at_top):
+        h=b.height; out=b
+        for k,rad in enumerate((3,8)):
+            bl=b.filter(ImageFilter.GaussianBlur(rad)); m=Image.new('L',(1,h))
+            for y in range(h):
+                d=(y/h) if seam_at_top else (1-y/h)
+                m.putpixel((0,y),int(255*min(1,max(0,(d-.2-k*.3)/.4))))
+            out=Image.composite(bl,out,m.resize((W,h)))
+        return out
+    if top>0:
+        strip=im.crop((0,0,W,70)).resize((W,top+70),Image.BICUBIC)      # background edge only
+        t=soften(strip.crop((0,0,W,top)),False); can.paste(t,(0,0))
+    if bot>0:
+        b=im.crop((0,ph-bot,W,ph)).transpose(Image.FLIP_TOP_BOTTOM)     # tabletop reflection
+        b=soften(b,True); can.paste(b,(0,top+ph))
+    # feather: blend 24px of the photo edge over the extension seam
+    for y0,up in ((top,True),(top+ph,False)):
+        if (up and top>0) or (not up and bot>0):
+            n=24; a=can.crop((0,y0-n,W,y0+n)).filter(ImageFilter.GaussianBlur(4)); m=Image.new('L',(1,2*n))
+            for y in range(2*n): m.putpixel((0,y),int(255*(1-abs(y-n)/n)))
+            can.paste(a,(0,y0-n),m.resize((W,2*n)))
+    b=io.BytesIO(); can.save(b,'JPEG',quality=93); _c[key]=(base64.b64encode(b.getvalue()).decode(),top)
+    return _c[key]
 def fit(photo,W,H):
-    """Whole 3:4 photo, never cropped: sharp full-width image centred, the extra height filled by a soft
-    blurred continuation of the same photo, edges feathered so there is no bar or seam."""
-    ph=round(W*4/3); top=(H-ph)//2; u=f'data:image/jpeg;base64,{b64(photo)}'
-    if top<=0: return f'<div style="position:absolute;inset:0;{bg(photo,None,W,H)}"></div>'
-    f=min(140,top)
-    return (f'<div style="position:absolute;inset:-60px;background:url({u}) center/cover;filter:blur(34px) brightness(.8) saturate(1.1)"></div>'
-            f'<div style="position:absolute;left:0;top:{top}px;width:{W}px;height:{ph}px;background:url({u}) 0 0/{W}px {ph}px;'
-            f'-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 {f}px,#000 {ph-f}px,transparent {ph}px)"></div>'), top
+    if round(W*4/3)>=H: return f'<div style="position:absolute;inset:0;{bg(photo,None,W,H)}"></div>',0
+    ph=round(W*4/3); top=(H-ph)//2
+    if os.environ.get('SCELIS_TT')=='extend':
+        data,top=extend(photo,W,H)
+        return f'<div style="position:absolute;inset:0;background:url(data:image/jpeg;base64,{data}) 0 0/{W}px {H}px"></div>',top
+    # editorial layout: whole photo between two dark brand bands, gold hairlines; nothing invented
+    return (f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 50%,#2a1c10 0%,#140e09 70%,#0e0a07 100%)"></div>{grain(True)}'
+            f'<div style="position:absolute;left:0;top:{top}px;width:{W}px;height:{ph}px;{bg(photo,[0,0,1,1],W,ph)}"></div>'
+            f'<div style="position:absolute;left:0;right:0;top:{top-14}px;height:1px;background:#d4a95f;opacity:.55"></div>'
+            f'<div style="position:absolute;left:0;right:0;top:{top+ph+13}px;height:1px;background:#d4a95f;opacity:.55"></div>'),top
 def dots(i,n,dark=True):
     off='rgba(255,255,255,.45)' if dark else 'rgba(36,23,14,.25)'; on=GOLD_D if dark else GOLD
     return ''.join(f'<span style="display:inline-block;width:{22 if k==i else 7}px;height:7px;border-radius:4px;margin:0 5px;background:{on if k==i else off}"></span>' for k in range(n))
