@@ -845,7 +845,9 @@
    {
     "type": "cover",
     "photo": "4d18d0a6",
-    "tag": "GUESS THE NOTES"
+    "tag": "GUESS THE NOTES",
+    "hook_fs": 44,
+    "hook_top": 28
    },
    {
     "type": "cream",
