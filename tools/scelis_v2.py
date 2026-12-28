@@ -15,11 +15,18 @@ import base64,io,json,os,subprocess,sys
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A=json.load(open(f'{R}/tools/fonts.json'))
-FF=''.join(f"@font-face{{font-family:J;src:url(data:font/woff2;base64,{A[k]}) format('woff2');font-weight:{w}}}" for k,w in [('jo300',300),('jo400',400),('jo500',500)])
+FF=''.join(f"@font-face{{font-family:J;src:url(data:font/woff2;base64,{A[k]}) format('woff2');font-weight:{w}}}" for k,w in [('jo300',300),('jo400',400),('jo500',500)])+''.join(f"@font-face{{font-family:C;src:url(data:font/woff2;base64,{A[k]}) format('woff2');font-weight:{w};font-style:{st}}}" for k,w,st in [('cg400',400,'normal'),('cg500',500,'normal'),('cg400i',400,'italic'),('cg500i',500,'italic')])
 HEAD=f'<!doctype html><meta charset=utf-8><style>{FF}*{{margin:0;box-sizing:border-box}}body{{background:#000}}</style>'
 CREAM_BG='#f3ede3'; INK='#24170e'; GOLD='#b0803f'; GOLD_D='#d4a95f'; CREAM='#f4e6cf'; MUTE_D='#bfae95'; MUTE_L='#6e5a45'
 GRAD='background:linear-gradient(180deg,#fbe3b0 0%,#e2b46a 55%,#c08a45 100%);-webkit-background-clip:text;background-clip:text;color:transparent'
 SH='text-shadow:0 2px 14px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.4)'
+SERIF='font-family:C,serif'
+GRAIN="<div style=\"position:absolute;inset:0;opacity:{o};mix-blend-mode:{m};background:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>&quot;)\"></div>"
+def grain(dark): return GRAIN.format(o=.10 if dark else .16,m='screen' if dark else 'multiply')
+def vign(side='left'):
+    x='0%' if side=='left' else '100%'
+    return f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 30% at {x} 0%,rgba(10,6,3,.55) 0%,rgba(10,6,3,0) 100%)"></div>'
+def orn(gold): return f'<div style="display:flex;align-items:center;gap:18px;margin-top:40px"><span style="width:70px;height:1px;background:{gold};opacity:.7"></span><span style="width:9px;height:9px;transform:rotate(45deg);border:1px solid {gold}"></span><span style="width:70px;height:1px;background:{gold};opacity:.7"></span></div>'
 _c={}
 def b64(p):
     if p not in _c:
@@ -33,8 +40,17 @@ def bg(photo,crop,W,H):
     s=max(W/(cw*1080),H/(ch*1440)); pw,ph=1080*s,1440*s
     cx,cy=(x0+x1)/2*pw,(y0+y1)/2*ph
     ox=min(0,max(W-pw,W/2-cx)); oy=min(0,max(H-ph,H/2-cy))
-    if not crop or crop==[0,0,1,1]: oy=0  # full photo: keep the top (cap) intact, trim only the bottom
+    if not crop or crop==[0,0,1,1]: oy=min(0,max(H-ph,H/2-.44*ph))  # full photo: centre the bottle zone (cap ~.06 to base ~.82) so cap and base both stay in
     return f"background:url(data:image/jpeg;base64,{b64(photo)}) {ox:.0f}px {oy:.0f}px/{pw:.0f}px {ph:.0f}px no-repeat"
+def fit(photo,W,H):
+    """Whole 3:4 photo, never cropped: sharp full-width image centred, the extra height filled by a soft
+    blurred continuation of the same photo, edges feathered so there is no bar or seam."""
+    ph=round(W*4/3); top=(H-ph)//2; u=f'data:image/jpeg;base64,{b64(photo)}'
+    if top<=0: return f'<div style="position:absolute;inset:0;{bg(photo,None,W,H)}"></div>'
+    f=min(140,top)
+    return (f'<div style="position:absolute;inset:-60px;background:url({u}) center/cover;filter:blur(34px) brightness(.8) saturate(1.1)"></div>'
+            f'<div style="position:absolute;left:0;top:{top}px;width:{W}px;height:{ph}px;background:url({u}) 0 0/{W}px {ph}px;'
+            f'-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 {f}px,#000 {ph-f}px,transparent {ph}px)"></div>'), top
 def dots(i,n,dark=True):
     off='rgba(255,255,255,.45)' if dark else 'rgba(36,23,14,.25)'; on=GOLD_D if dark else GOLD
     return ''.join(f'<span style="display:inline-block;width:{22 if k==i else 7}px;height:7px;border-radius:4px;margin:0 5px;background:{on if k==i else off}"></span>' for k in range(n))
@@ -42,67 +58,83 @@ def frame(W,H,inner,i,n,dark=True,showdots=True):
     d=f'<div style="position:absolute;bottom:{34 if H>1400 else 38}px;left:0;right:0;text-align:center">{dots(i,n,dark)}</div>' if showdots else ''
     return HEAD+f'<div style="width:{W}px;height:{H}px;position:relative;overflow:hidden;font-family:J">{inner}{d}</div>'
 def chip(ml,lab,ink,gold):
-    return f'<div style="flex:1;border:1px solid {gold};border-radius:18px;padding:24px 8px"><div style="font-weight:500;font-size:46px;color:{gold}">{ml}</div><div style="font-weight:400;font-size:19px;letter-spacing:.3em;padding-left:.3em;color:{ink};opacity:.7;margin-top:8px">{lab}</div></div>'
+    return f'<div style="flex:1;border:1px solid {gold};border-radius:18px;padding:24px 8px"><div style="{SERIF};font-weight:500;font-size:58px;line-height:1;color:{gold}">{ml}</div><div style="font-weight:400;font-size:19px;letter-spacing:.3em;padding-left:.3em;color:{ink};opacity:.7;margin-top:8px">{lab}</div></div>'
 def extra_html(e,dark):
     ink=CREAM if dark else INK; gold=GOLD_D if dark else GOLD
     if e=='button': return f'<div style="margin-top:48px"><span style="display:inline-block;padding:20px 60px 20px calc(60px + .34em);border:1.5px solid {gold};border-radius:50px;font-weight:500;font-size:25px;letter-spacing:.34em;color:{ink}">SHOP NOW</span></div>'
     if e=='sizes': return f'<div style="display:flex;gap:20px;width:760px;margin-top:44px">{chip("10 ml","DISCOVER",ink,gold)}{chip("30 ml","EVERYDAY",ink,gold)}{chip("50 ml","SIGNATURE",ink,gold)}</div>'
-    if e=='abc': return ''.join(f'<div style="margin-top:{26 if k else 44}px;font-weight:400;font-size:34px;color:{ink}"><span style="color:{gold};font-weight:500;margin-right:18px">{l}</span>{t}</div>' for k,(l,t) in enumerate([("A","Comment A"),("B","Comment B")]))
+    if e=='abc': return '<div style="display:flex;gap:28px;margin-top:50px">'+''.join(f'<div style="width:150px;height:150px;border-radius:50%;border:1.5px solid {gold};display:flex;align-items:center;justify-content:center;{SERIF};font-style:italic;font-weight:500;font-size:84px;color:{gold}">{l}</div>' for l in 'AB')+f'</div><div style="margin-top:30px;font-weight:500;font-size:20px;letter-spacing:.4em;padding-left:.4em;color:{ink};opacity:.75">COMMENT YOUR LETTER</div>'
     return ''
 def text_slide(s,W,H,i,n,dark):
     ink=CREAM if dark else INK; mute=MUTE_D if dark else MUTE_L; gold=GOLD_D if dark else GOLD
     bgc='radial-gradient(ellipse 75% 45% at 50% 30%,#3a2716 0%,#1c130c 55%,#110c08 100%)' if dark else CREAM_BG
-    t2=f'<div style="font-weight:500;font-size:{s.get("fs",96)}px;line-height:1.06;letter-spacing:-.01em;{GRAD if dark else "color:"+gold}">{s.get("t2","")}</div>'
-    big=f'<div style="font-weight:300;font-size:170px;line-height:1;color:{gold};opacity:.9;margin-bottom:24px">{s["big"]}</div>' if s.get('big') else ''
+    fs=round(s.get("fs",96)*1.12)
+    t2=f'<div style="{SERIF};font-style:italic;font-weight:500;font-size:{fs}px;line-height:1.02;padding:0 .08em .06em;{GRAD if dark else "color:"+gold}">{s.get("t2","")}</div>'
+    big=f'<div style="{SERIF};font-style:italic;font-weight:400;font-size:220px;line-height:.9;color:{gold};opacity:.85;margin-bottom:10px">{s["big"]}</div>' if s.get('big') else ''
+    tall=H>1500; ins=24 if not tall else 28
+    fr=f'<div style="position:absolute;inset:{ins}px;border:1px solid {gold};opacity:.5"></div><div style="position:absolute;inset:{ins+10}px;border:1px solid {gold};opacity:.25"></div>'
+    num=s.get('num','')
     top=H*0.1
-    inner=f'''<div style="position:absolute;inset:0;background:{bgc}"></div>
-<div style="position:absolute;top:{64 if H<1500 else 110}px;left:70px;right:70px;display:flex;justify-content:space-between;font-weight:500;font-size:20px;letter-spacing:.38em;color:{ink}"><span>SCELIS</span><span style="color:{gold}">scelis.com</span></div>
-<div style="position:absolute;top:{(110 if H<1500 else 160)}px;left:70px;right:70px;height:1px;background:{gold};opacity:.45"></div>
+    inner=f'''<div style="position:absolute;inset:0;background:{bgc}"></div>{grain(dark)}{fr}
+<div style="position:absolute;top:{100 if not tall else 150}px;left:110px;right:110px;display:flex;justify-content:space-between;align-items:baseline;color:{ink}"><span style="{SERIF};font-weight:500;font-size:30px;letter-spacing:.42em">SCELIS</span><span style="{SERIF};font-style:italic;font-size:30px;color:{gold}">{num}</span></div>
+<div style="position:absolute;bottom:{96 if not tall else 140}px;left:0;right:0;text-align:center;font-weight:500;font-size:17px;letter-spacing:.42em;padding-left:.42em;color:{gold}">HAND-MADE IN LOS ANGELES</div>
 <div style="position:absolute;top:0;bottom:0;left:100px;right:100px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
 {big}<div style="font-weight:500;font-size:21px;letter-spacing:.42em;padding-left:.42em;color:{gold}">{s.get("eyebrow","")}</div>
-<div style="font-weight:300;font-size:{s.get("fs",96)}px;line-height:1.04;margin-top:34px;letter-spacing:-.01em;color:{ink}">{s.get("t1","")}</div>{t2}
-<div style="font-weight:300;font-size:33px;line-height:1.5;color:{mute};max-width:800px;margin-top:38px">{s.get("body","")}</div>{extra_html(s.get("extra",""),dark)}</div>'''
+<div style="{SERIF};font-weight:400;font-size:{fs}px;line-height:1.02;margin-top:30px;color:{ink}">{s.get("t1","")}</div>{t2}{orn(gold)}
+<div style="font-weight:300;font-size:32px;line-height:1.55;color:{mute};max-width:780px;margin-top:34px">{s.get("body","")}</div>{extra_html(s.get("extra",""),dark)}</div>'''
     return frame(W,H,inner,i,n,dark)
 def cover_slide(s,W,H,i,n,item,tiktok=False):
     tag=s.get('tag',''); num=item.get('num','')
     if tiktok:
         hook=item.get('tiktok_hook','').replace('\n','<br>')
-        inner=f'''<div style="position:absolute;inset:0;{bg(s['photo'],None,W,H)}"></div>
-<div style="position:absolute;top:{s.get('hook_top',58)}px;left:40px;right:40px;text-align:center;{SH};color:#fff;font-weight:500;font-size:{s.get('hook_fs',54)}px;line-height:1.12">{hook}</div>'''
+        f,top=fit(s['photo'],W,H)
+        inner=f'''{f}<div style="position:absolute;left:0;right:0;top:0;height:{top+60}px;background:linear-gradient(180deg,rgba(10,6,3,.35),rgba(10,6,3,0))"></div>
+<div style="position:absolute;top:0;height:{top+20}px;left:40px;right:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;{SH};color:#fff"><div style="font-weight:500;font-size:16px;letter-spacing:.42em;padding-left:.42em;color:#f3d79c;margin-bottom:14px">SCELIS · {num}</div><div style="font-weight:500;font-size:50px;line-height:1.12">{hook}</div></div>
+<div style="position:absolute;bottom:0;height:{top}px;left:0;right:0;display:flex;align-items:center;justify-content:center;{SH};color:#f7ead3;font-weight:500;font-size:20px;letter-spacing:.42em;padding-left:.42em">{tag} &nbsp;→</div>'''
         return frame(W,H,inner,i,n,True,False)
-    inner=f'''<div style="position:absolute;inset:0;{bg(s['photo'],[0,0,1,.9375],W,H)}"></div>
-<div style="position:absolute;top:56px;left:0;right:0;text-align:center;{SH};color:#f7ead3;font-weight:400;font-size:48px;letter-spacing:.5em;padding-left:.5em">SCELIS</div>
-<div style="position:absolute;top:66px;right:52px;{SH};color:#f7ead3;font-weight:500;font-size:20px;letter-spacing:.3em">{tag}</div>'''
+    inner=f'''<div style="position:absolute;inset:0;{bg(s['photo'],[0,0,1,.9375],W,H)}"></div><div style="position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(180deg,rgba(10,6,3,.5),rgba(10,6,3,0))"></div>
+<div style="position:absolute;top:44px;left:0;right:0;text-align:center;{SH};color:#f7ead3;{SERIF};font-weight:500;font-size:56px;letter-spacing:.42em;padding-left:.42em">SCELIS</div>
+<div style="position:absolute;top:62px;left:52px;{SH};color:#f3d79c;{SERIF};font-style:italic;font-size:30px">{num}</div>
+<div style="position:absolute;top:68px;right:52px;{SH};color:#f7ead3;font-weight:500;font-size:18px;letter-spacing:.3em">{tag}</div>'''
     return frame(W,H,inner,i,n,True)
 def photo_slide(s,W,H,i,n):
     lab=s.get('label',''); sub=s.get('sub','')
-    inner=f'''<div style="position:absolute;inset:0;{bg(s['photo'],s.get('crop'),W,H)}"></div>
+    side='right' if s.get('side')=='right' else 'left'
+    if H>1500 and not s.get('crop'):
+        f,top=fit(s['photo'],W,H)
+        return frame(W,H,f+f'''<div style="position:absolute;top:0;height:{top+10}px;left:60px;right:60px;display:flex;flex-direction:column;justify-content:center;align-items:{'flex-end' if side=='right' else 'flex-start'};text-align:{side};{SH};color:#f7ead3">
+<div style="font-weight:500;font-size:22px;letter-spacing:.34em;color:#f3d79c">{lab}</div><div style="width:60px;height:1px;background:#f3d79c;margin:14px 0;opacity:.9"></div>
+<div style="{SERIF};font-style:italic;font-weight:500;font-size:52px;line-height:1.05">{sub.replace('<br>',' ')}</div></div>''',i,n,True)
+    inner=f'''<div style="position:absolute;inset:0;{bg(s['photo'],s.get('crop'),W,H)}"></div>{vign(side)}
 <div style="position:absolute;top:{s.get('ty',58)}px;{'right' if s.get('side')=='right' else 'left'}:50px;max-width:{s.get('mw',330)}px;{SH};color:#f7ead3;text-align:{'right' if s.get('side')=='right' else 'left'}">
 <div style="font-weight:500;font-size:20px;letter-spacing:.34em;color:#f3d79c;line-height:1.5">{lab}</div>
-<div style="font-weight:400;font-size:40px;line-height:1.15;margin-top:12px">{sub}</div></div>'''
+<div style="width:60px;height:1px;background:#f3d79c;margin:14px {'0 0 auto' if side=='right' else 'auto 0 0'};opacity:.9"></div>
+<div style="{SERIF};font-style:italic;font-weight:500;font-size:46px;line-height:1.08">{sub}</div></div>'''
     return frame(W,H,inner,i,n,True)
 def split_slide(s,W,H,i,n):
     a,b=s['photos']; ca,cb=(s.get('crops') or [None,None])
     la,lb=s.get('labels',['A','B'])
     tall=H>1500
     strip=170 if not tall else 400
-    hh=H-strip if not tall else 1100
-    dc=[.2,0,.8,.88] if tall else [.15,0,.85,.93]
-    foot=f'<div style="position:absolute;top:{strip+hh}px;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;color:{GOLD};font-weight:500;font-size:30px;letter-spacing:.34em;padding-left:.34em">COMMENT {la} OR {lb}</div>' if tall else ''
-    inner=f'''<div style="position:absolute;inset:0;background:{CREAM_BG}"></div>
-<div style="position:absolute;top:0;left:0;right:0;height:{strip}px;display:flex;align-items:center;justify-content:center;color:{INK};font-weight:400;font-size:{60 if H<1500 else 76}px">{s.get('title','')}</div>
+    hh=round((W//2-3)*4/3)   # whole 3:4 photos, never cropped
+    strip=(H-hh)//2-(40 if not tall else 60)
+    dc=[0,0,1,1]
+    foot=f'<div style="position:absolute;top:{strip+hh}px;left:0;right:0;bottom:{40 if not tall else 60}px;display:flex;align-items:center;justify-content:center;color:{GOLD};font-weight:500;font-size:{24 if not tall else 28}px;letter-spacing:.34em;padding-left:.34em">COMMENT&nbsp;<span style="{SERIF};font-style:italic;font-size:{44 if not tall else 56}px;letter-spacing:0;margin:0 14px">{la}</span>&nbsp;OR&nbsp;<span style="{SERIF};font-style:italic;font-size:{44 if not tall else 56}px;letter-spacing:0;margin:0 14px">{lb}</span></div>'
+    inner=f'''<div style="position:absolute;inset:0;background:{CREAM_BG}"></div>{grain(False)}
+<div style="position:absolute;top:0;left:0;right:0;height:{strip}px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:{INK}"><div style="font-weight:500;font-size:16px;letter-spacing:.42em;padding-left:.42em;color:{GOLD};margin-bottom:{8 if not tall else 18}px">THIS OR THAT · {s.get('num','')}</div><div style="{SERIF};font-style:italic;font-weight:500;font-size:{80 if not tall else 108}px;line-height:1">{s.get('title','')}</div></div>
 <div style="position:absolute;top:{strip}px;left:0;width:{W//2-3}px;height:{hh}px;{bg(a,ca or dc,W//2-3,hh)}"></div>
 <div style="position:absolute;top:{strip}px;right:0;width:{W//2-3}px;height:{hh}px;{bg(b,cb or dc,W//2-3,hh)}"></div>
-<div style="position:absolute;top:{strip+36}px;left:36px;width:78px;height:78px;border-radius:50%;background:{CREAM_BG};color:{INK};font-weight:500;font-size:40px;display:flex;align-items:center;justify-content:center">{la}</div>
-<div style="position:absolute;top:{strip+36}px;left:{W//2+33}px;width:78px;height:78px;border-radius:50%;background:{CREAM_BG};color:{INK};font-weight:500;font-size:40px;display:flex;align-items:center;justify-content:center">{lb}</div>{foot}'''
-    return frame(W,H,inner,i,n,not tall)
+<div style="position:absolute;top:{strip+30}px;left:36px;width:84px;height:84px;border-radius:50%;background:linear-gradient(160deg,#fbe3b0,#c08a45);box-shadow:0 4px 18px rgba(0,0,0,.35);color:{INK};{SERIF};font-style:italic;font-weight:500;font-size:54px;line-height:1;padding-bottom:6px;display:flex;align-items:center;justify-content:center">{la}</div>
+<div style="position:absolute;top:{strip+30}px;left:{W//2+33}px;width:84px;height:84px;border-radius:50%;background:linear-gradient(160deg,#fbe3b0,#c08a45);box-shadow:0 4px 18px rgba(0,0,0,.35);color:{INK};{SERIF};font-style:italic;font-weight:500;font-size:54px;line-height:1;padding-bottom:6px;display:flex;align-items:center;justify-content:center">{lb}</div>{foot}'''
+    return frame(W,H,inner,i,n,False)
 def grid_slide(s,W,H,i,n):
     g=8; strip=170 if H<1500 else 300
     cw,ch=(W-g)//2,(H-strip-g)//2
+    if H>1500: ch=round(cw*4/3); strip=(H-2*ch-g)//2
     photos=s.get('photos') or [s['photo']]*4
-    cells=''.join(f'<div style="position:absolute;left:{(k%2)*(cw+g)}px;top:{strip+(k//2)*(ch+g)}px;width:{cw}px;height:{ch}px;{bg(photos[k],s["crops"][k],cw,ch)}"></div>' for k in range(4))
-    inner=f'''<div style="position:absolute;inset:0;background:{CREAM_BG}"></div>
-<div style="position:absolute;top:0;left:0;right:0;height:{strip}px;display:flex;align-items:center;justify-content:center;color:{INK};font-weight:300;font-size:{58 if H<1500 else 74}px">{s.get('title','')}</div>{cells}'''
+    cells=''.join(f'<div style="position:absolute;left:{(k%2)*(cw+g)}px;top:{strip+(k//2)*(ch+g)}px;width:{cw}px;height:{ch}px;{bg(photos[k],s["crops"][k],cw,ch)}"></div><div style="position:absolute;left:{(k%2)*(cw+g)+(cw-62 if k%2 else 18)}px;top:{strip+(k//2)*(ch+g)+14}px;width:44px;height:44px;border-radius:50%;background:linear-gradient(160deg,#fbe3b0,#c08a45);box-shadow:0 3px 12px rgba(0,0,0,.35);color:{INK};{SERIF};font-style:italic;font-weight:500;font-size:30px;line-height:1;padding-bottom:3px;display:flex;align-items:center;justify-content:center">{k+1}</div>' for k in range(4))
+    inner=f'''<div style="position:absolute;inset:0;background:{CREAM_BG}"></div>{grain(False)}
+<div style="position:absolute;top:0;left:0;right:0;height:{strip}px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:{INK}"><div style="font-weight:500;font-size:16px;letter-spacing:.42em;padding-left:.42em;color:{GOLD};margin-bottom:{8 if H<1500 else 18}px">MOODBOARD · PICK 1, 2, 3 OR 4</div><div style="{SERIF};font-style:italic;font-weight:500;font-size:{68 if H<1500 else 88}px;line-height:1">{s.get('title','')}</div></div>{cells}'''
     return frame(W,H,inner,i,n,True)
 def slide(s,W,H,i,n,item,tiktok=False):
     t=s['type']; s=dict(s); s.setdefault('num',item.get('num',''))
@@ -133,9 +165,10 @@ def build(slug):
     render(d,1080,1350,ig); render(d,1080,1920,tt)
     # story = first IG slide centered on dark 9:16 with NEW POST / SHOP AT SCELIS.COM
     img=base64.b64encode(open(f'{d}/ig_1.jpg','rb').read()).decode()
-    open(f'{d}/story.html','w').write(HEAD+f'''<div style="width:1080px;height:1920px;position:relative;background:#110c08;font-family:J;color:{CREAM}">
-<div style="position:absolute;top:110px;left:0;right:0;text-align:center;font-weight:500;font-size:26px;letter-spacing:.42em;padding-left:.42em;color:{GOLD_D}">NEW POST</div>
-<img src="data:image/jpeg;base64,{img}" style="position:absolute;top:285px;left:0;width:1080px;height:1350px">
+    open(f'{d}/story.html','w').write(HEAD+f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;background:#110c08;font-family:J;color:{CREAM}">
+<img src="data:image/jpeg;base64,{img}" style="position:absolute;top:-120px;left:-260px;width:1600px;height:2160px;object-fit:cover;filter:blur(38px) brightness(.45) saturate(1.2)">
+<div style="position:absolute;top:120px;left:0;right:0;text-align:center"><div style="font-weight:500;font-size:22px;letter-spacing:.42em;padding-left:.42em;color:{GOLD_D}">NEW ON OUR FEED</div><div style="{SERIF};font-style:italic;font-weight:500;font-size:52px;margin-top:10px;color:#f7ead3">{item.get('num','')}</div></div>
+<img src="data:image/jpeg;base64,{img}" style="position:absolute;top:300px;left:90px;width:900px;height:1125px;box-shadow:0 30px 80px rgba(0,0,0,.6);outline:1px solid rgba(212,169,95,.6);outline-offset:14px">
 <div style="position:absolute;bottom:90px;left:0;right:0;text-align:center"><span style="display:inline-block;padding:22px 60px 22px calc(60px + .36em);border:1.5px solid {GOLD_D};border-radius:50px;font-weight:500;font-size:28px;letter-spacing:.36em">SHOP AT SCELIS.COM</span></div></div>''')
     render(d,1080,1920,['story'])
     sheet(d,ig,'sheet.jpg',1080,1350); sheet(d,tt,'tt_sheet.jpg',1080,1920)
