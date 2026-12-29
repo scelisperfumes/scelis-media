@@ -1084,5 +1084,139 @@
     "fs": 90
    }
   ]
+ },
+ {
+  "slug": "v2-which-city-01",
+  "format": "quiz",
+  "num": "No. 22",
+  "tiktok_hook": "Which city is\nyour scent from?",
+  "tiktok_text": "London tea, New York lilies, desert lavender or a tobacco leaf under an old tree at sunset. Pick your number and tell us where your scent would take you 👇 #perfumetok #fragrancetok #whichoneareyou #nichefragrance #perfume #losangeles",
+  "caption": "If your perfume could buy you a plane ticket, where would it take you? ✈️ Four bottles, four places. Swipe and pick yours.\n\n01 — The Londoner. Late afternoon by the river, Big Ben catching the last of the sun, a red telephone box just behind you. A cup of tea is still steaming on the stone ledge, fresh green leaves beside it, a fold of soft brown leather, vanilla pods and a creamy vanilla flower. Polished, a little old-fashioned, always on time.\n\n02 — The New Yorker. The rain has just stopped, a yellow cab splashes past and the skyline turns pink. On the wet granite: a peeled tangerine, white freesia and a tall lily, a dewy pink rose, tiny white blossoms, a piece of pale wood and a glowing drop of amber. Fast, bright, never sleeps.\n\n03 — The Nomad. Sunset over the pyramids, camels crossing the dunes, a lantern glowing in a stone arch. Lavender, a pink rose, cinnamon sticks, lily of the valley, dark wood, vanilla and amber. Warm, unhurried, collects stories instead of things.\n\n04 — The Wanderer. A huge old tree on a hilltop at golden hour, a thread of smoke in the air. A dry tobacco leaf, juniper berries and green sprigs, pink peppercorns, a purple violet, cardamom pods and warm wood. Takes the long way home on purpose.\n\nSo who are you — 1, 2, 3 or 4? Comment your number 👇 and tell us which city you'd fly to tomorrow. We'll reply with the SCELIS scent that matches.\n\nEvery SCELIS fragrance is an extrait de parfum — the richest concentration there is — hand-poured in small batches in Los Angeles from the finest concentrates sourced around the world. Choose 10, 30 or 50 ml: a little bottle to get to know a scent, an everyday size, or your forever signature.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #whichoneareyou #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #perfumequiz #travelscent",
+  "slides": [
+   {
+    "type": "cream",
+    "eyebrow": "A LITTLE TEST",
+    "big": "?",
+    "t1": "Which city",
+    "t2": "is your scent?",
+    "body": "Swipe, pick your number, tell us in the comments.",
+    "fs": 92
+   },
+   {
+    "type": "photo",
+    "photo": "3d43ca22",
+    "label": "01 · THE LONDONER",
+    "sub": "Tea, leather,<br>vanilla.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "cda098c1",
+    "label": "02 · THE NEW YORKER",
+    "sub": "Tangerine, lily,<br>pink rose.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "1185a870",
+    "label": "03 · THE NOMAD",
+    "sub": "Lavender, rose,<br>cinnamon.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "5adcf96d",
+    "label": "04 · THE WANDERER",
+    "sub": "Tobacco, violet,<br>pink pepper.",
+    "ty": 60
+   }
+  ]
+ },
+ {
+  "slug": "v2-guess-caramel-01",
+  "format": "guess",
+  "num": "No. 23",
+  "tiktok_hook": "Guess the 5 notes 🍯\nAnswer on the last slide",
+  "tiktok_text": "Five clues, one golden bottle. Name all five before the last slide and drop your score below 👇 #perfumetok #fragrancetok #guessthenotes #gourmandfragrance #perfume #losangeles",
+  "caption": "Five clues. One bottle. Zero cheating 👀\n\nPicture a dessert table just before the guests arrive. Warm lights glowing in the background, everything glossy and a little sticky in the best way. On one side, a tangerine peeled open, a juicy strawberry, raspberries and a bunch of shiny red currants. On the other, a big white flower with velvety petals, a few small white blossoms and a chunk of honeycomb with the dipper still resting on top, honey slowly dripping down.\n\nIn front: soft cubes of caramel with flakes of salt, melting into a golden puddle. Vanilla pods, a pale vanilla flower, sticks of warm wood and pieces of amber that glow like candy.\n\nThe last slide has five of the notes we built this photo around. Before you swipe, write down your guesses — then come back and tell us your score. 0/5? 3/5? A perfect 5/5? Be honest 👇\n\nBonus question: sweet scents in winter — always yes or never?\n\nEvery SCELIS fragrance is an extrait de parfum — the richest concentration there is — hand-poured in small batches in Los Angeles from the finest concentrates sourced around the world. Choose 10, 30 or 50 ml: a little bottle to get to know a scent, an everyday size, or your forever signature.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #guessthenotes #perfume #fragrance #gourmandfragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #sweetfragrance",
+  "slides": [
+   {
+    "type": "cover",
+    "photo": "29e086fa",
+    "tag": "GUESS THE NOTES",
+    "hook_fs": 44,
+    "hook_top": 28
+   },
+   {
+    "type": "cream",
+    "eyebrow": "FIVE CLUES",
+    "t1": "Can you",
+    "t2": "guess them?",
+    "body": "01 — soft golden cubes with a pinch of salt<br>02 — a wax maze that drips gold<br>03 — big white petals like velvet<br>04 — tiny red beads in a shiny bunch<br>05 — dark pods with a sweet secret",
+    "fs": 92
+   },
+   {
+    "type": "dark",
+    "eyebrow": "THE ANSWER",
+    "t1": "Caramel",
+    "t2": "Honey · Gardenia",
+    "body": "…red currants and vanilla. How many did you get?<br>Tell us below 👇",
+    "extra": "button",
+    "fs": 76
+   }
+  ]
+ },
+ {
+  "slug": "v2-this-or-that-06",
+  "format": "thisorthat",
+  "num": "No. 24",
+  "tiktok_hook": "Lavender or cognac?\nYou only get one",
+  "tiktok_text": "Lavender, ginger and a curl of smoke — or cognac, peach and saffron by firelight? One for the whole season. A or B? 👇 #perfumetok #fragrancetok #thisorthat #nichefragrance #perfume #losangeles",
+  "caption": "One bottle for the rest of the season. No switching. Which one are you reaching for? 👀\n\nA — LAVENDER 💜\nA quiet evening in purple light. Long stems of lavender, a whole tangerine and a juicy segment, slices of fresh ginger, a white flower with crimson spots at its heart. Behind the bottle, a twisted piece of dark wood with a thin ribbon of smoke rising from it, pieces of glowing amber and a pile of dark tonka beans. Calm, clean and a little mysterious.\n\nB — COGNAC 🥃\nNow the fire is lit. A crystal glass of cognac catches the light, a ripe peach is cut open, a small brass bowl overflows with red saffron threads, green cardamom pods spill beside it. Dried apricots and dates, cinnamon sticks, rough pieces of wood, vanilla pods with a pale vanilla flower, golden amber and a sprig of tiny yellow blossoms. Warm, rich, a long conversation that runs past midnight.\n\nSo — the calm purple evening or the golden fireside? Comment A or B 👇 and tell us why. We'll reply with the SCELIS scent that matches your pick.\n\nEvery SCELIS fragrance is an extrait de parfum — the richest concentration there is — hand-poured in small batches in Los Angeles from the finest concentrates sourced around the world. Choose 10, 30 or 50 ml: a little bottle to get to know a scent, an everyday size, or your forever signature.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #thisorthat #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #lavender #warmfragrance",
+  "slides": [
+   {
+    "type": "split",
+    "photos": [
+     "16f60fe2",
+     "24213fa3"
+    ],
+    "labels": [
+     "A",
+     "B"
+    ],
+    "title": "Lavender or cognac?"
+   },
+   {
+    "type": "photo",
+    "photo": "16f60fe2",
+    "label": "A · LAVENDER",
+    "sub": "Lavender, ginger,<br>tangerine.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "24213fa3",
+    "label": "B · COGNAC",
+    "sub": "Cognac, peach,<br>saffron.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "cream",
+    "eyebrow": "YOUR TURN",
+    "t1": "A or B?",
+    "t2": "Tell us below",
+    "body": "We'll reply with the scent that matches your pick.",
+    "extra": "abc",
+    "fs": 100
+   }
+  ]
  }
 ]
