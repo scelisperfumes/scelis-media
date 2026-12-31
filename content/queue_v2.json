@@ -1374,5 +1374,174 @@
     "fs": 76
    }
   ]
+ },
+ {
+  "slug": "v2-this-or-that-07",
+  "format": "thisorthat",
+  "num": "No. 28",
+  "tiktok_hook": "Ocean or opera?\nPick one for 2027",
+  "tiktok_text": "A wave crashing over pineapple, grapefruit and melon — or a velvet opera night with blood orange, rose and caramel. One mood for the whole new year. A or B? 👇 #perfumetok #fragrancetok #thisorthat #nichefragrance #perfume #losangeles",
+  "caption": "New year, one mood. Where are you spending the first night of 2027? 🌊🎻\n\nA — OCEAN 🌊\nSunlight pours through palm fronds and a wave crashes right onto the table, spraying everything with sea foam. A pink grapefruit cut in half, a wedge of lemon, a knobby green bergamot, a slice of orange melon and a whole pineapple with its crown still on. Spiky aloe leaves, a piece of white coral and a smooth dark pebble glistening in the water. Bright, juicy, barefoot.\n\nB — OPERA 🎻\nNow the lights dim. Red velvet, golden balconies, a crystal chandelier glowing overhead, a gilded lyre and a page of sheet music. On the marble: a blood orange cut open, cinnamon sticks, a sprig of lavender, a pale pink rose covered in dew, white blossoms, a puff of soft cotton, a vanilla pod with its creamy flower, and two glossy cubes of caramel melting in the warm light. Elegant, sweet, a little dramatic.\n\nSo — salt in your hair or a seat in the front row? Comment A or B 👇 and tell us why. We'll reply with the SCELIS scent that matches your pick.\n\nEvery SCELIS fragrance is an extrait de parfum — the richest concentration there is — hand-poured in small batches in Los Angeles from the finest concentrates sourced around the world. Choose 10, 30 or 50 ml: a little bottle to get to know a scent, an everyday size, or your forever signature.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #thisorthat #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #freshfragrance #gourmandfragrance",
+  "slides": [
+   {
+    "type": "split",
+    "photos": [
+     "de267170",
+     "9f198e85"
+    ],
+    "labels": [
+     "A",
+     "B"
+    ],
+    "title": "Ocean or opera?"
+   },
+   {
+    "type": "photo",
+    "photo": "de267170",
+    "label": "A · OCEAN",
+    "sub": "Pineapple, grapefruit,<br>melon.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "9f198e85",
+    "label": "B · OPERA",
+    "sub": "Blood orange, rose,<br>caramel.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "cream",
+    "eyebrow": "YOUR TURN",
+    "t1": "A or B?",
+    "t2": "Tell us below",
+    "body": "We'll reply with the scent that matches your pick.",
+    "extra": "abc",
+    "fs": 100
+   }
+  ]
+ },
+ {
+  "slug": "v2-smells-like-07",
+  "format": "moodboard",
+  "num": "No. 29",
+  "tiktok_hook": "POV: you smell like\nthe pink hour",
+  "tiktok_text": "Pink smoke and pear, a city sunset, a terrace in bloom, a rose garden after the rain. Four squares of pink — which one is yours? 👇 #perfumetok #fragrancetok #pinkaesthetic #nichefragrance #perfume #losangeles",
+  "caption": "What does the pink hour smell like? 🌸\n\nThat moment when the sky turns rose and everything looks softer — we found it in four squares.\n\nSquare 1: pink smoke curling through the air. A golden pear cut in half, cracked hazelnuts, a bowl of red saffron threads, white blossoms, a dewy pink rose, a vanilla pod with its pale flower, a strip of wood and glowing amber.\n\nSquare 2: a high window over the city as the sun goes down, the skyline glittering. Pink grapefruit, a tangerine and one juicy segment, pink peppercorns, a spray of white currants, jasmine-like blossoms, fresh mint and golden resin on dark marble.\n\nSquare 3: a stone terrace above a hillside village, purple wisteria hanging overhead. Lemons, violets, a hot pink rose, eucalyptus leaves, mint, a vanilla flower and amber.\n\nSquare 4: a rose garden under a leafy arch, everything wet with dew. Pink roses, a purple iris, a ripe peach with a slice cut out, blackcurrants, black peppercorns and pieces of wood.\n\nFour shades of pink, one golden hour. Which square is yours — 1, 2, 3 or 4? Comment your number 👇 and we'll reply with the scent that matches.\n\nEvery SCELIS fragrance is an extrait de parfum — the richest concentration there is — hand-poured in small batches in Los Angeles from the finest concentrates sourced around the world. Choose 10, 30 or 50 ml: a little bottle to get to know a scent, an everyday size, or your forever signature.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #smellslike #pinkaesthetic #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #floralfragrance",
+  "slides": [
+   {
+    "type": "cover",
+    "photo": "04c69475",
+    "tag": "SMELLS LIKE…",
+    "hook_fs": 46,
+    "hook_top": 40
+   },
+   {
+    "type": "grid",
+    "photos": [
+     "04c69475",
+     "e5ac7770",
+     "d29af64c",
+     "d4572ef3"
+    ],
+    "crops": [
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    "title": "The pink hour"
+   },
+   {
+    "type": "cream",
+    "eyebrow": "SMELLS LIKE",
+    "t1": "Rose skies,",
+    "t2": "golden light",
+    "body": "Pear, grapefruit, wisteria, dewy roses and a ripe peach.",
+    "fs": 88
+   },
+   {
+    "type": "dark",
+    "eyebrow": "MAKE IT YOURS",
+    "t1": "Find your",
+    "t2": "pink hour",
+    "body": "Hand-made in Los Angeles · free shipping over $50",
+    "extra": "sizes",
+    "fs": 90
+   }
+  ]
+ },
+ {
+  "slug": "v2-which-weekend-01",
+  "format": "quiz",
+  "num": "No. 30",
+  "tiktok_hook": "Which weekend is\nyour scent?",
+  "tiktok_text": "Blue sky, a fig tree, a forest stream or lanterns and smoke. Pick your number and tell us how you spend a perfect Saturday 👇 #perfumetok #fragrancetok #whichoneareyou #nichefragrance #perfume #losangeles",
+  "caption": "Your perfect weekend says a lot about your perfume. Swipe and pick yours 👀\n\n01 — The Sunseeker. Not a cloud in a deep blue sky. Pink grapefruit, bright red stalks of rhubarb, fresh ginger, a few juniper berries, red saffron threads, a sprig of pine, crystals of white musk and golden amber, a soft fold of brown suede. Clean, sunny, out the door by nine.\n\n02 — The Slow One. Late morning under a fig tree, ripe figs still hanging on the branch. A fig cut open, a lime, a tangerine segment, pink peppercorns, a bowl of sea salt, yellow ylang-ylang, brown sugar cubes, mint and a dark vanilla pod. Sweet, sun-warmed, no alarms.\n\n03 — The Hiker. Sunbeams through the trees, a little waterfall, moss on every stone. Pink grapefruit, fresh ginger, black peppercorns, mint and tall grass, all wet with spray. Cool, green, muddy boots.\n\n04 — The Night Owl. Lanterns glowing, a thin curl of smoke, a bowl of golden resin. Bergamot and lime, a dark red rose, orange blossoms, ginger, saffron, nutmeg, cinnamon wood and vanilla. Warm, spicy, the evening is just starting.\n\nSo — 1, 2, 3 or 4? Comment your number 👇 and tell us your ideal Saturday. We'll reply with the SCELIS scent that matches.\n\nEvery SCELIS fragrance is an extrait de parfum — the richest concentration there is — hand-poured in small batches in Los Angeles from the finest concentrates sourced around the world. Choose 10, 30 or 50 ml: a little bottle to get to know a scent, an everyday size, or your forever signature.\n\n🚚 Free shipping over $50 · we ship every day across the US\n📍 Los Angeles, California\n👉 scelis.com or DM us “SCENT”",
+  "hashtags": "#scelis #whichoneareyou #perfume #fragrance #nichefragrance #handmadeperfume #losangeles #perfumelover #fragrancecommunity #scentoftheday #extraitdeparfum #laperfume #perfumequiz #weekendvibes",
+  "slides": [
+   {
+    "type": "cream",
+    "eyebrow": "A LITTLE TEST",
+    "big": "?",
+    "t1": "Which weekend",
+    "t2": "is your scent?",
+    "body": "Swipe, pick your number, tell us in the comments.",
+    "fs": 92
+   },
+   {
+    "type": "photo",
+    "photo": "fc47bf4f",
+    "label": "01 · THE SUNSEEKER",
+    "sub": "Grapefruit,<br>rhubarb, ginger.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "5653daa3",
+    "label": "02 · THE SLOW ONE",
+    "sub": "Fig, sea salt,<br>brown sugar.",
+    "ty": 60
+   },
+   {
+    "type": "photo",
+    "photo": "ce18a9d6",
+    "label": "03 · THE HIKER",
+    "sub": "Grapefruit,<br>ginger, mint.",
+    "ty": 60,
+    "side": "right"
+   },
+   {
+    "type": "photo",
+    "photo": "c5ae8c64",
+    "label": "04 · THE NIGHT OWL",
+    "sub": "Rose, saffron,<br>bergamot.",
+    "ty": 60
+   }
+  ]
  }
 ]
